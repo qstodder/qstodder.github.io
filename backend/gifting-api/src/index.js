@@ -72,6 +72,8 @@ async function handle(request, env) {
   if (!path.startsWith('/api/')) {
     if (!['GET', 'HEAD'].includes(request.method)) fail(405, 'Method not allowed.');
     if (!['/', '/index.html', '/app.js', '/styles.css'].includes(path)) fail(404, 'Page not found.');
+    // Keep canonical asset redirects inside the mounted /gifting app.
+    if (path === '/index.html') return Response.redirect(new URL('/gifting/', url), 302);
     url.pathname = path;
     return env.ASSETS.fetch(new Request(url, request));
   }

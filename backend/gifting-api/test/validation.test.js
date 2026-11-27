@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validatePerson, validateQuestions, defaultQuestions } from '../src/index.js';
+import worker, { validatePerson, validateQuestions, defaultQuestions } from '../src/index.js';
+
+test('the legacy index.html link redirects inside the gifting app', async () => {
+  for (const method of ['GET', 'HEAD']) {
+    const response = await worker.fetch(new Request('https://qstodder.com/gifting/index.html', { method }), {});
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('Location'), 'https://qstodder.com/gifting/');
+  }
+});
 
 test('full name is the only required answer', () => {
   assert.deepEqual(validatePerson({ name: '  Alex Tan  ', answers: {} }, defaultQuestions), { name: 'Alex Tan', answers: {} });
