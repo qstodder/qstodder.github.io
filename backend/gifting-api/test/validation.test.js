@@ -1,0 +1,22 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { validatePerson, validateQuestions, defaultQuestions } from '../src/index.js';
+
+test('full name is the only required answer', () => {
+  assert.deepEqual(validatePerson({ name: '  Alex Tan  ', answers: {} }, defaultQuestions), { name: 'Alex Tan', answers: {} });
+  assert.throws(() => validatePerson({ name: '   ', answers: {} }, defaultQuestions));
+});
+test('answers are constrained to the shared schema', () => {
+  assert.throws(() => validatePerson({ name: 'Alex', answers: { categories: ['Unknown option'] } }, defaultQuestions));
+  assert.throws(() => validatePerson({ name: 'Alex', answers: { interests: 'a'.repeat(2001) } }, defaultQuestions));
+  assert.deepEqual(validatePerson({ name: 'Alex', answers: { 'sweet-salty': 'Salty', categories: ['Books'], unknown: 'ignored' } }, defaultQuestions).answers, { categories: ['Books'], 'sweet-salty': 'Salty' });
+});
+test('either/or requires exactly two distinct choices', () => {
+  for (const options of [[], ['A'], ['A', 'A'], ['A', 'B', 'C']]) assert.throws(() => validateQuestions([{ id: 'test', label: 'Test', type: 'either', options }]));
+  assert.equal(validateQuestions([{ id: 'test', label: ' Test ', type: 'either', options: ['A', 'B'] }])[0].label, 'Test');
+});
+test('duplicate question IDs and oversized schemas are rejected', () => {
+  assert.throws(() => validateQuestions([defaultQuestions[0], defaultQuestions[0]]));
+  assert.throws(() => validateQuestions(Array(41).fill(defaultQuestions[0])));
+  assert.deepEqual(validateQuestions([]), []);
+});
