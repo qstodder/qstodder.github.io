@@ -15,21 +15,19 @@
     <section id="entrance" class="entrance">
       <div class="present" aria-hidden="true"><div class="bow">୨୧</div><div class="box"><span>✳</span></div></div>
       <p class="eyebrow">TAKING THE GUESSING OUT OF GIVING</p>
-      <form id="login-form" class="login-form"><label for="password">Goddammit to hell, where is my ____</label><div class="password-row"><input id="password" type="password" required autocomplete="current-password" placeholder="Come on in"><button class="primary" type="submit">Enter</button></div><p id="login-error" class="error" role="alert"></p></form>
+      <form id="login-form" class="login-form"><label for="password">Goddammit to hell, where is my ____</label><div class="password-row"><input id="password" type="password" required autocomplete="current-password" placeholder="password"><button class="primary" type="submit">Enter</button></div><p id="login-error" class="error" role="alert"></p></form>
     </section>
     <section id="home" hidden>
-      <div class="hero"><div><p class="eyebrow">FOR THE PEOPLE WE LOVE</p><h1>A little inspiration.<br>A lot of thought.</h1><p class="intro">Everyone’s favorites, all wrapped up in one place.</p></div><div class="hero-art" aria-hidden="true"><span class="spark">✧</span><div class="present"><div class="bow">୨୧</div><div class="box"><span>✳</span></div></div><span class="little-star">✧</span></div></div>
       <div class="section-heading"><div><h2>Our people <span id="person-count" class="count">0</span></h2><p>Find a few hints, or leave a few of your own.</p></div><button id="add-person" class="primary">+ Add person</button></div>
       <label class="search-label" for="search">Find someone<input id="search" type="search" placeholder="Search by name…" autocomplete="off"></label>
       <div id="people" class="people-grid"></div>
       <div id="empty" class="empty" hidden><span aria-hidden="true">✳</span><h3>The list starts with you.</h3><p>Add the first person and share a few favorite things.</p><button id="first-person" class="primary">+ Add person</button></div>
       <p id="no-results" class="empty" hidden>No names match your search.</p>
-      <p class="shared-note">A shared family notebook. Everyone with the password can view and edit.</p>
     </section>
     <p id="page-error" class="error" role="alert"></p>
   </main>
   <dialog id="person-dialog" aria-labelledby="person-title"><div class="dialog-heading"><div><p class="eyebrow" id="person-eyebrow">A FEW FAVORITE THINGS</p><h2 id="person-title">Add a person</h2></div><button class="close icon-button" aria-label="Close">×</button></div><p id="person-help" class="muted">Share as much or as little as you like. Only your name is required.</p><form id="person-form"><div id="person-fields"></div><p id="person-error" class="error" role="alert"></p><div class="form-actions"><button class="secondary cancel" type="button">Cancel</button><button id="save-person" class="primary" type="submit">Save favorites</button></div></form><div id="person-view"></div></dialog>
-  <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-heading"><div><p class="eyebrow">MAKE IT OURS</p><h2 id="settings-title">The questions</h2></div><button class="close icon-button" aria-label="Close">×</button></div><p class="muted">These questions appear on everyone’s profile. Full name is always required; everything else is optional. Removing a question hides its answers.</p><form id="settings-form"><div id="question-list"></div><button id="add-question" class="secondary" type="button">+ Add question</button><p id="settings-error" class="error" role="alert"></p><div class="form-actions"><button class="secondary cancel" type="button">Cancel</button><button class="primary" type="submit">Save questions</button></div></form></dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-heading"><div><p class="eyebrow">MAKE IT OURS</p><h2 id="settings-title">The questions</h2></div><button class="close icon-button" aria-label="Close">×</button></div><p class="muted">Drag the grip to reorder, or use the up/down buttons. Save to update everyone’s profile. All questions are optional except full name.</p><form id="settings-form"><div id="question-list"></div><button id="add-question" class="secondary" type="button">+ Add question</button><p id="settings-error" class="error" role="alert"></p><div class="form-actions"><button class="secondary cancel" type="button">Cancel</button><button class="primary" type="submit">Save questions</button></div></form></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>
