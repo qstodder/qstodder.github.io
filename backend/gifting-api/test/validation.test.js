@@ -20,3 +20,10 @@ test('duplicate question IDs and oversized schemas are rejected', () => {
   assert.throws(() => validateQuestions(Array(41).fill(defaultQuestions[0])));
   assert.deepEqual(validateQuestions([]), []);
 });
+test('Other answers work alone or alongside listed choices and are bounded', () => {
+  const body = { name: 'Alex', answers: { categories: ['Books'] }, otherAnswers: { categories: '  Pottery  ' } };
+  assert.deepEqual(validatePerson(body, defaultQuestions).otherAnswers, { categories: 'Pottery' });
+  assert.equal(validatePerson({ ...body, answers: {} }, defaultQuestions).otherAnswers.categories, 'Pottery');
+  assert.deepEqual(validatePerson({ ...body, otherAnswers: {} }, defaultQuestions).otherAnswers, {});
+  for (const value of ['a'.repeat(301), ['bad'], 5]) assert.throws(() => validatePerson({ ...body, otherAnswers: { categories: value } }, defaultQuestions));
+});

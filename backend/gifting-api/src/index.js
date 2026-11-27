@@ -48,14 +48,17 @@ export function validateQuestions(questions) {
 export function validatePerson(body, questions) {
   if (!object(body) || !validString(body.name, 120) || !object(body.answers)) fail(400, 'Please enter a full name (up to 120 characters).');
   const answers = {};
+  const otherAnswers = {};
+  if (body.otherAnswers !== undefined && !object(body.otherAnswers)) fail(400, 'Invalid Other answers.');
   for (const q of questions) {
+    if (q.type === 'multiple' && body.otherAnswers?.[q.id] !== undefined) { const other = body.otherAnswers[q.id]; if (typeof other !== 'string' || other.length > 300) fail(400, 'Other answers must be under 300 characters.'); if (other.trim()) otherAnswers[q.id] = other.trim(); }
     const answer = body.answers[q.id];
     if (answer === undefined || answer === '') continue;
     if (q.type === 'short') { if (typeof answer !== 'string' || answer.length > 2000) fail(400, 'Short answers must be under 2,000 characters.'); answers[q.id] = answer.trim(); }
     else if (q.type === 'multiple') { if (!Array.isArray(answer) || answer.length > q.options.length || answer.some(a => !q.options.includes(a))) fail(400, 'Please choose from the available options.'); answers[q.id] = [...new Set(answer)]; }
     else { if (!q.options.includes(answer)) fail(400, 'Please choose from the available options.'); answers[q.id] = answer; }
   }
-  return { name: body.name.trim(), answers };
+  return { name: body.name.trim(), answers, ...(body.otherAnswers !== undefined ? { otherAnswers } : {}) };
 }
 async function bodyJSON(request) {
   if (Number(request.headers.get('Content-Length')) > 100000) fail(413, 'This entry is too large.');
@@ -110,7 +113,7 @@ async function handle(request, env) {
     else {
       const person = validatePerson(body, state.questions);
       if (request.method === 'POST') { if (state.people.length >= 200) fail(400, 'The family list is full (200 people).'); state.people.push({ ...person, id: crypto.randomUUID(), updatedAt: new Date().toISOString() }); }
-      else { const existing = state.people.find(p => p.id === path.split('/').pop()); if (!existing) fail(404, 'Person not found.'); Object.assign(existing, person, { answers: { ...existing.answers, ...person.answers }, updatedAt: new Date().toISOString() }); for (const q of state.questions) if (!(q.id in person.answers)) delete existing.answers[q.id]; }
+      else { const existing = state.people.find(p => p.id === path.split('/').pop()); if (!existing) fail(404, 'Person not found.'); const otherAnswers = { ...existing.otherAnswers, ...person.otherAnswers }; Object.assign(existing, person, { answers: { ...existing.answers, ...person.answers }, otherAnswers, updatedAt: new Date().toISOString() }); for (const q of state.questions) { if (!(q.id in person.answers)) delete existing.answers[q.id]; if (person.otherAnswers !== undefined && !(q.id in person.otherAnswers)) delete existing.otherAnswers[q.id]; } }
     }
     await saveState(env, state, body.version); return json({ ok: true });
   }
