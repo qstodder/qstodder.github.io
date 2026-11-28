@@ -704,7 +704,7 @@ def main():
     print(f"Generated {OUTPUT_DESKTOP}")
 
     # mobile display
-    books_per_shelf = 3
+    books_per_shelf = 4
     book_shift = 30
     books = load_books()
     body = build_body(books, books_per_shelf)
