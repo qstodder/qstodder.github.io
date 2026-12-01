@@ -58,12 +58,20 @@
     font-size: 1.08rem;
 }
 
-.lodging-card .wedding-block-note {
+.lodging-card p.wedding-block-note {
+    padding-top: 10px;
+    margin-top: 14px;
+    color: #7a929f;
+    font-size: .95rem;
+    font-style: italic;
+}
+
+.lodging-card p.wedding-block-note-bold {
     padding-top: 10px;
     margin-top: 14px;
     color: #68899b;
     font-size: .95rem;
-    font-style: italic;
+    font-weight: bold;
 }
 
 .lodging-card a {
